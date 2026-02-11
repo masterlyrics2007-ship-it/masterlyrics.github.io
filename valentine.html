@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>For My Baby :3</title>
+    <style>
+        :root {
+            --bg1: #6e3234;
+            --bg2: #f09075;
+            --card: rgba(228, 93, 93, 0.861);
+            --yes: #701b13;
+            --yesHover: #ff8a75;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            display: grid;
+            place-items: center;
+            min-height: 100vh;
+            background: radial-gradient(circle at top, var(--bg2), var(--bg1));
+            font-family: system-ui, sans-serif;
+            padding: 16px;
+        }
+
+        main.card {
+            width: min(800px, 92vw);
+            padding: 24px;
+            background: var(--card);
+            backdrop-filter: blur(8px);
+            text-align: center;
+            border-radius: 22px;
+            box-shadow: 0 18px 60px rgba(0,0,0,0.15);
+        }
+
+        .heart-gif {
+            width: min(300px, 80vw);
+            margin: 0 auto 12px;
+        }
+
+        h1 {
+            font-size: clamp(26px, 4vw, 44px);
+            margin: 8px 0 12px;
+            color: #701b13;
+        }
+
+        .tease {
+            font-size: 19px;
+            color: #410303;
+            margin-bottom: 17px;
+            min-height: 20px;
+        }
+
+        .button-zone {
+            position: relative;
+            width: min(520px, 92%);
+            height: 150px;
+            margin: 0 auto 10px;
+        }
+
+        button {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            padding: 14px 22px;
+            font-size: 18px;
+            font-weight: 800;
+            border-radius: 999px;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.14);
+            transition: transform .12s ease, background .12s ease;
+        }
+
+        #yesBtn {
+            left: 18%;
+            background: var(--yes);
+            color: white;
+        }
+
+            #yesBtn:hover {
+                background: var(--yesHover);
+            }
+
+        #noBtn {
+            left: 62%;
+            background: #701b13;
+            color: #ffffff;
+        }
+        #noBtn:hover {
+            background: var(--yesHover);
+        }
+
+        .result {
+            display: none;
+            margin-top: 18px;
+        }
+
+            .result img {
+                width: min(700px, 80vw);
+                margin-bottom: 14px;
+            }
+
+            .result p {
+                color: #2b0202;
+            }
+    </style>
+</head>
+<body>
+
+    
+    <audio id="yesSound" src="rpreplay-final1589256265.mp3" preload="auto"></audio>
+    <audio id="noSound" src="fahhhhh.mp3" preload="auto"></audio>
+
+    <main class="card">
+        <img src="I Love You Hearts GIF.gif" class="heart-gif" alt="Hearts GIF" />
+
+        <h1>Ayesha, Will You Be My Valentine?🥺</h1>
+
+        
+        <div class="tease" id="tease"></div>
+
+        <section class="button-zone" id="zone">
+            <button id="yesBtn">Yes</button>
+            <button id="noBtn">No</button>
+        </section>
+
+        <section class="result" id="result">
+            <img id="fireworkGif" src="Fireworks GIF.gif" alt="Fireworks GIF" />
+            <p id="resultText" style="font-family: fantasy;">
+                Ayeshu, my sweetheart, I honestly don’t think words will ever be enough, but my heart still wants to pour everything out 🫶💗 From the moment you came into my life, everything shifted in the most beautiful way. Days felt lighter, smiles came easier, and my heart finally felt like it knew where it belonged. You’re not just someone I love...you’re my baby, my safe place, my best friend, and the person who makes my world feel complete 🥹✨
+
+                I’m endlessly thankful for you, cutie pie; for your soft heart, your patience, your laughter, and the way you understand me even when I struggle to explain myself. The way you care, the way you love, the way you simply exist brings so much peace to my soul. You turn ordinary moments into memories I’ll hold onto forever, and even the toughest days feel manageable just knowing you’re there 🦋
+
+                Every memory with you is deeply precious to me, and every future I dream of somehow has you right beside me. I want to grow with you, learn with you, laugh with you, and choose you in every version of life. With you, love feels safe, real, exciting, and comforting and ehm romantic all at once🫦....You make my heart feel at home in ways I never knew were possible...thank you so much for being you and for choosing me as your partner i'm so lucky to have you in my life😽
+
+                So today, my baby, with a full heart and all the love I have, I’m asking you to be my Valentine; not just for today, not just for this year, but for every Valentine’s Day, every chapter, every moment that comes next💋 I want you to be my Valentine for life, my sweetheart, my cutie pie, my forever😚😚😚😚😚😚😚😚😚
+            </p>
+        </section>
+    </main>
+
+    <script>
+        const zone = document.getElementById("zone");
+        const yesBtn = document.getElementById("yesBtn");
+        const noBtn = document.getElementById("noBtn");
+        const tease = document.getElementById("tease");
+
+        const result = document.getElementById("result");
+        const fireworkGif = document.getElementById("fireworkGif");
+        const resultText = document.getElementById("resultText");
+
+        const teaseMessages = [
+            "Are you sure baby?",
+            "Think again cutie!",
+            "common now!",
+            "you can't run from me!",
+            "stop it ayeshu 😔",
+            "you have no way out!",
+            "Nooo... 😢",
+            "Please say yes!"
+        ];
+        let teaseIndex = 0;
+
+        function moveNo() {
+            
+            const rect = zone.getBoundingClientRect();
+            const b = noBtn.getBoundingClientRect();
+            let newLeft = Math.random() * (rect.width - b.width);
+            let newTop = Math.random() * (rect.height - b.height);
+            noBtn.style.left = newLeft + "px";
+            noBtn.style.top = newTop + "px";
+
+            
+            document.getElementById("noSound").play();
+
+            
+            tease.textContent = teaseMessages[teaseIndex % teaseMessages.length];
+            teaseIndex++;
+        }
+
+        noBtn.addEventListener("click", moveNo);
+
+        yesBtn.addEventListener("click", () => {
+            document.getElementById("yesSound").play();
+            zone.style.display = "none";
+            tease.style.display = "none";
+            result.style.display = "block";
+
+            fireworkGif.style.display = "block";
+            resultText.style.display = "none";
+
+            setTimeout(() => {
+                fireworkGif.style.display = "none";
+                resultText.style.display = "block";
+            }, 2200); 
+        });
+    </script>
+
+</body>
+</html>
